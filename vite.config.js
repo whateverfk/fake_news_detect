@@ -12,6 +12,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    allowedHosts: true,
     proxy: {
       // Proxy API calls to backend khi dev — tránh CORS issue
       '/api': {
