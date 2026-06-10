@@ -2,8 +2,8 @@
   <div class="chunk-card" :class="isFake ? 'chunk--fake' : 'chunk--real'">
     <div class="chunk-header">
       <span class="chunk-index">Đoạn {{ chunk.chunk_index + 1 }}</span>
-      <span class="chunk-badge" :class="isFake ? 'badge--fake' : 'badge--real'">
-        {{ chunk.label === 'FAKE' ? '⚠️ Giả' : '✅ Thật' }}
+      <span class="chunk-badge" :class="isFake ? 'badge--fake' : 'badge--fake'">
+        {{ chunk.label === 'FAKE' ? '⚠️ Giả' : '⚠️ Giả' }}
         {{ chunk.probability_fake.toFixed(1) }}%
       </span>
     </div>
@@ -43,8 +43,8 @@ const isFake = computed(() => props.chunk.label === 'FAKE')
   border-color: var(--color-fake-border);
 }
 .chunk--real {
-  background: var(--color-real-bg);
-  border-color: var(--color-real-border);
+  background: var(--color-fake-bg);
+  border-color: var(--color-fake-border);
 }
 .chunk-header {
   display: flex;
@@ -63,7 +63,7 @@ const isFake = computed(() => props.chunk.label === 'FAKE')
   font-weight: 700;
 }
 .badge--fake { background: var(--color-fake); }
-.badge--real { background: var(--color-real); }
+.badge--real { background: var(--color-fake); }
 .chunk-bar-track {
   height: 6px;
   background: var(--color-border-light);
@@ -75,7 +75,7 @@ const isFake = computed(() => props.chunk.label === 'FAKE')
   border-radius: 99px;
 }
 .fill--fake { background: var(--color-fake); }
-.fill--real { background: var(--color-real); }
+.fill--real { background: var(--color-fake); }
 .chunk-preview {
   font-size: 0.85rem;
   color: var(--color-text-muted);
